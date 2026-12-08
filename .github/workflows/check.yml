@@ -1,0 +1,46 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -I check.py > out.md
+      - run: diff -u results.md out.md
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y nauty
+      - run: pip install numpy==2.5.5 scipy==1.18.1
+      - run: GENG=nauty-geng NMAX=9 python -I exhaustive.py > out.md
+      - run: diff -u results-exhaustive.md out.md
+  lexsearch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.5 scipy==1.18.1
+      - run: python -I lexsearch.py > out.md
+      - run: diff -u results-lexsearch.md out.md
+  weightsearch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.5 scipy==1.18.1
+      - run: python -I weightsearch.py > out.md
+      - run: diff -u results-weightsearch.md out.md
