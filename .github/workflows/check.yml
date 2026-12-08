@@ -44,3 +44,15 @@ jobs:
       - run: pip install numpy==2.5.5 scipy==1.18.1
       - run: python -I weightsearch.py > out.md
       - run: diff -u results-weightsearch.md out.md
+  fewedges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y nauty
+      - run: pip install numpy==2.5.5 scipy==1.18.1
+      - run: GENG=nauty-geng python -I fewedges.py > out.md
+      - run: diff -u results-fewedges.md out.md

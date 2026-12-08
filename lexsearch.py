@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lower bounds lct(J_G) >= lct(in_lex(J_G)) for the 9-vertex graph H11, over all 9! vertex labelings.
+"""Lower bounds lct(J_G) >= lct(in_lex(J_G)) for the 9-vertex graph H11 (or G6=<graph6>), over all 9! labelings.
 
 For a labeling, lex order x_1 > ... > x_n > y_1 > ... > y_n. For a simple path i = v_0, ..., v_r = j (i < j)
 whose interior vertices are all < i or > j, the monomial u = prod_{v > j} x_v * prod_{v < i} y_v satisfies
@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import linprog
 from pplp import graph6
 
-H11 = "H?`DBRQ"
+H11 = os.environ.get("G6", "H?`DBRQ")   # any graph6 string; default H11
 
 def path_gens(n, adj):
     gens = {}
